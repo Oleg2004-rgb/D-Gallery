@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dan's Gallery</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>📹 Dan's Gallery</h1>
+    <label for="menu-toggle" class="menu-btn">☰ Explore!</label>
+    <input type="checkbox" id="menu-toggle">
+    <nav class="nav-menu">
+      <a href="#home" onclick="showSection('home')">Home</a>
+      <a href="#about" onclick="showSection('about')">About Me</a>
+      <a href="#gallery" onclick="showSection('gallery')">Album</a>
+      <a href="#videos" onclick="showSection('videos')">Videos</a>
+      <a href="#contact" onclick="showSection('contact')">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Home Section -->
+  <section id="home" class="section active">
+    <div class="home-cards">
+      <div class="glass-card">
+        <h2>Nice to see you here!</h2>
+        <p>Hi I'm <strong>Dan Angelo</strong>!</p>
+        <p>I’m a Computer Science student passionate about video editing & photography.</p>
+      </div>
+      <div class="glass-card">
+        <h2>Appoint Me!</h2>
+        <p><strong>Having an Event?</strong></p>
+        <p>Book me and let's capture your memories through my lens.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section">
+    <div class="about-cards">
+      <div class="glass-card profile-card">
+        <img src="https://i.imgur.com/nqQO5Nw.jpeg" alt="Dan's Profile Photo" class="profile-photo">
+      </div>
+      <div class="glass-card details-card">
+        <h2>👋 About Me</h2>
+        <p>I’m currently studying Computer Science and specialize in editing cinematic videos and capturing stunning moments through my lens.</p>
+        <p><strong>Skills:</strong> Capture with DSLR and Mobile, Edit with Capcut, Canva, and Adobe Pro</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section (Masonry) -->
+  <section id="gallery" class="section">
+    <div class="glass-card">
+      <h2>📷 Album Showcase</h2>
+      <div class="masonry-gallery">
+        <div class="masonry-item">
+          <img src="https://i.imgur.com/hv3nK9U.jpeg" alt="Wedding Shoot">
+        </div>
+        <div class="masonry-item">
+          <img src=" https://i.imgur.com/kDazUhT.jpeg" alt="Travel Photography">
+        </div>
+        <div class="masonry-item tall">
+          <img src="https://i.imgur.com/1TVajUQ.jpeg" alt="Nature Shot">
+        </div>
+        <div class="masonry-item">
+          <img src="https://i.imgur.com/l49aYS3.jpeg" alt="Portrait">
+        </div>
+        <div class="masonry-item wide">
+          <img src="https://i.imgur.com/26QQzyW.jpeg" alt="Street Photography">
+        </div>
+        <div class="masonry-item">
+          <img src="https://i.imgur.com/4AiXzf8.jpeg" alt="Cinematic Edit">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Videos Section -->
+  <section id="videos" class="section">
+    <div class="glass-card">
+      <h2>🎬 Project Highlights</h2>
+      <div class="videos">
+        <div class="video-container">
+          <iframe src="https://www.youtube.com/embed/pE9wiLYWzyI" allowfullscreen></iframe>
+        </div>
+        <div class="video-container">
+          <iframe src="https://www.youtube.com/embed/VxmDL3kYTKE" allowfullscreen></iframe>
+        </div>
+        <div class="video-container">
+          <iframe src="https://www.youtube.com/embed/CA8ETrP8smg" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section">
+    <div class="contact-cards">
+      <div class="glass-card">
+        <h2>📬 Contact Details 📱</h2>
+        <p>Email: <a href="mailto:domingodan018@gmail.com">domingodan018@gmail.com</a></p>
+        <p>Instagram: <a href="https://instagram.com/dannotdone" target="_blank">@dannotdone</a></p>
+        <p>YouTube: <a href="https://youtube.com/@dandomingo" target="_blank">dan domingo</a></p>
+      </div>
+      <div class="glass-card">
+        <h2>📩 How's my editing & photography?</h2>
+        <form class="contact-form">
+          <input type="text" placeholder="Your Name" required>
+          <input type="email" placeholder="Your Email" required>
+          <textarea rows="5" placeholder="Your Message" required></textarea>
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 D' Gallery | All Rights Reserved</p>
+    <div class="footer-icons">
+      <a href="mailto:domingodan018@gmail.com"><i class="fas fa-envelope"></i></a>
+      <a href="https://instagram.com/dannotdone" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://youtube.com/@dandomingo" target="_blank"><i class="fab fa-youtube"></i></a>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const navMenu = document.querySelector('.nav-menu');
+
+    function showSection(id) {
+      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      menuToggle.checked = false;
+      navMenu.classList.remove('fade-in');
+    }
+
+    menuToggle.addEventListener('change', function() {
+      if (menuToggle.checked) {
+        navMenu.classList.add('fade-in');
+      } else {
+        navMenu.classList.remove('fade-in');
+      }
+    });
+
+    document.addEventListener('click', function(event) {
+      if (!navMenu.contains(event.target) && !menuToggle.contains(event.target) && menuToggle.checked) {
+        menuToggle.checked = false;
+        navMenu.classList.remove('fade-in');
+      }
+    });
+  </script>
+</body>
+</html>
